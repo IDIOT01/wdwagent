@@ -78,6 +78,14 @@ class ToolExecutor:
         result = self.retriever.search(query)
         if not result.hit:
             return "未找到相关记忆。"
+
+        # 晋升：从 L3 命中的高频/高重要性条目提升到 L2
+        from memory.base import MemoryLevel
+        if result.hit_level == MemoryLevel.L3_ARCHIVAL:
+            for entry in result.entries:
+                if entry.access_count >= 2 or entry.importance > 0.6:
+                    self.memory_manager.promote(entry, MemoryLevel.L2_EPISODIC)
+
         level_names = {1: "工作记忆", 2: "情景记忆", 3: "长期记忆"}
         level_name = level_names.get(result.hit_level, "未知")
         lines = [f"从{level_name}中找到 {len(result.entries)} 条相关记忆："]

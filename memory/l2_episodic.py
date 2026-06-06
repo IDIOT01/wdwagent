@@ -69,12 +69,35 @@ class EpisodicMemory:
         return evicted
 
     def search_by_keyword(self, keyword: str, limit: int = 5) -> list[MemoryEntry]:
+        # 先用原始关键词精确匹配
         cursor = self._conn.execute(
             """SELECT * FROM episodes WHERE content LIKE ?
                ORDER BY timestamp DESC LIMIT ?""",
             (f"%{keyword}%", limit),
         )
         results = [self._row_to_entry(row) for row in cursor.fetchall()]
+
+        # 精确匹配不够时，用 jieba 分词做扩展搜索
+        if len(results) < limit:
+            try:
+                import jieba
+                tokens = [t for t in jieba.cut(keyword) if len(t) > 1]
+                for token in tokens:
+                    if len(results) >= limit:
+                        break
+                    seen_ids = {e.id for e in results}
+                    cursor = self._conn.execute(
+                        """SELECT * FROM episodes WHERE content LIKE ?
+                           ORDER BY timestamp DESC LIMIT ?""",
+                        (f"%{token}%", limit - len(results)),
+                    )
+                    for row in cursor.fetchall():
+                        entry = self._row_to_entry(row)
+                        if entry.id not in seen_ids:
+                            results.append(entry)
+            except ImportError:
+                pass
+
         for entry in results:
             self._touch(entry.id)
         return results
