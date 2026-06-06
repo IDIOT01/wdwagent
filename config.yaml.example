@@ -1,0 +1,36 @@
+llm:
+  provider: qwen
+  model: Qwen3.6-Plus-DogFooding
+  base_url: https://idealab.alibaba-inc.com/api/anthropic
+  api_keys:
+    - YOUR_API_KEY_1
+    - YOUR_API_KEY_2
+  max_tokens: 4096
+
+embedding:
+  provider: local
+  model: all-MiniLM-L6-v2
+
+memory:
+  l1:
+    max_tokens: 2000
+    max_entries: 20
+  l2:
+    max_entries: 50
+    db_path: data/episodic.db
+  l3:
+    collection_name: archival_memory
+    persist_directory: data/chroma
+    top_k: 5
+
+policies:
+  eviction: hybrid
+  hybrid_weights:
+    recency: 0.4
+    importance: 0.35
+    frequency: 0.25
+  importance_scorer: rule_based
+
+monitor:
+  enabled: true
+  log_path: data/monitor.jsonl

@@ -1,0 +1,30 @@
+{
+  "Sliding Win(20)": {
+    "recall": 0.0,
+    "tokens": 47669,
+    "input": 6346,
+    "output": 41323
+  },
+  "MemGPT-style": {
+    "recall": 0.3333333333333333,
+    "tokens": 55147,
+    "input": 5582,
+    "output": 49565
+  },
+  "Sliding Win(10)": {
+    "recall": 0.0,
+    "tokens": 51468,
+    "input": 4530,
+    "output": 46938
+  },
+  "Ours (Hybrid)": {
+    "recall": 0.6666666666666666,
+    "tokens": 39511,
+    "input": 2838,
+    "output": 36673
+  },
+  "No Memory": {
+    "recall": 0.0,
+    "tokens": 61651
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "No Memory": {
+    "total_tokens": 1112,
+    "avg_context_size": 2118.6,
+    "recall_rate": 0.0
+  },
+  "Sliding Win(10)": {
+    "total_tokens": 1121,
+    "avg_context_size": 371.6,
+    "recall_rate": 0.0
+  },
+  "Sliding Win(20)": {
+    "total_tokens": 1133,
+    "avg_context_size": 726.4,
+    "recall_rate": 0.0
+  },
+  "Full RAG": {
+    "total_tokens": 1719,
+    "avg_context_size": 138.2,
+    "recall_rate": 0.0
+  },
+  "MemGPT-style": {
+    "total_tokens": 1609,
+    "avg_context_size": 647.3,
+    "recall_rate": 0.0
+  },
+  "Ours (Hybrid)": {
+    "total_tokens": 1114,
+    "avg_context_size": 110.6,
+    "recall_rate": 0.0
+  }
+}
